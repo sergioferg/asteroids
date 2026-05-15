@@ -4,6 +4,7 @@ import pygame as pg
 
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
+from player import Player
 
 
 def main():
@@ -12,6 +13,7 @@ def main():
     pg.init()
     clock = pg.time.Clock()
     dt = 0
+    player1 = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
     screen = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     while(True):
         log_state()
@@ -19,6 +21,7 @@ def main():
             if event.type == pg.QUIT:
                 return
         screen.fill("black")
+        player1.draw(screen)
         pg.display.flip()
         dt = clock.tick(60) / 1000
 
